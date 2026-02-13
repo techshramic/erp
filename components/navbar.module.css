@@ -1,5 +1,5 @@
 .navbar {
-  background: rgba(10, 10, 10, 0.85); /* Deep black/glass */
+  background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -19,6 +19,37 @@
   height: 70px;
 }
 
+/* Mobile Menu Container */
+.mobileMenu {
+  display: none;
+}
+
+/* Mobile Menu Button */
+.menuButton {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 0;
+  color: white;
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.menuButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.menuButton:active {
+  transform: scale(0.95);
+}
+
 /* Logo */
 .logo {
   display: flex;
@@ -28,7 +59,6 @@
 }
 
 .logoImageWrapper {
-  background: white;
   padding: 4px;
   border-radius: 8px;
   display: flex;
@@ -160,6 +190,194 @@
   color: white;
 }
 
+/* Tablet and Mobile Responsive */
 @media (max-width: 768px) {
-  .logoText, .userDetails { display: none; }
+  .container {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  /* Show mobile menu wrapper */
+  .mobileMenu {
+    display: block;
+  }
+
+  /* Show and position menu button first */
+  .menuButton {
+    display: flex;
+    order: 0;
+  }
+
+  /* Position logo next to menu button */
+  .logo {
+    order: 1;
+    margin-right: auto;
+  }
+
+  /* Optimize logo for mobile */
+  .logoImageWrapper {
+    width: 36px;
+    height: 36px;
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  /* Hide logo text */
+  .logoText {
+    display: none;
+  }
+
+  /* Push nav right items to the end */
+  .navRight {
+    gap: 12px;
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* Hide user details */
+  .userDetails {
+    display: none;
+  }
+
+  /* Hide divider */
+  .divider {
+    display: none;
+  }
+}
+/* Add these styles to your existing navbar.module.css */
+
+/* Profile Dropdown Container */
+.profileDropdownContainer {
+  position: relative;
+}
+
+.profileButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
+}
+
+.profileButton:hover {
+  opacity: 0.8;
+}
+
+.chevron {
+  color: #888;
+  transition: transform 0.3s ease;
+  margin-left: 8px;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  min-width: 220px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: dropdownFadeIn 0.2s ease;
+  z-index: 1002;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdownHeader {
+  padding: 12px;
+  margin-bottom: 4px;
+}
+
+.dropdownName {
+  font-weight: 600;
+  color: white;
+  font-size: 0.95rem;
+  margin: 0 0 4px 0;
+}
+
+.dropdownEmail {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #ccc;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.logoutItem {
+  color: #f56565;
+}
+
+.logoutItem:hover {
+  background: rgba(245, 101, 101, 0.1);
+  color: #fc8181;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .chevron {
+    display: none;
+  }
+
+  .profileDropdown {
+    right: -8px;
+    min-width: 200px;
+  }
+
+  /* Hide standalone logout button on desktop, show on mobile */
+  .logoutBtn {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  /* Hide standalone logout button on desktop */
+  .logoutBtn {
+    display: none;
+  }
 }
