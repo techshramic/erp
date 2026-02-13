@@ -1,0 +1,533 @@
+/* --- Global & Container --- */
+.container {
+  min-height: 100vh;
+  width: 100%;
+  /* Premium Dark Theme Background */
+  background: radial-gradient(circle at 10% 20%, #2d3748 0%, #1a202c 40%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px; /* More padding to frame the card nicely */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- The Main Card --- */
+.registerBox {
+  /* Larger max-width to look good at 67% zoom (High Res) */
+  max-width: 1600px; 
+  width: 100%;
+  /* Take up most of the vertical screen space */
+  min-height: 85vh; 
+  
+  background: #ffffff;
+  border-radius: 30px;
+  /* Deep, multi-layered shadow for 3D effect */
+  box-shadow: 
+    0 50px 100px -20px rgba(0, 0, 0, 0.5), 
+    0 30px 60px -30px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  
+  overflow: hidden;
+  display: grid;
+  /* Sidebar is fixed 450px, Content takes the rest */
+  grid-template-columns: 450px 1fr; 
+  position: relative;
+}
+
+/* --- LEFT SIDE: Branding Panel --- */
+.registerLeft {
+  /* Rich Gradient: Deep Slate to Teal */
+  background: linear-gradient(180deg, #1a202c 0%, #2c3e50 50%, #165649 100%);
+  padding: 60px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  box-shadow: 10px 0 30px rgba(0,0,0,0.15); /* Shadow over the right side */
+}
+
+/* Subtle pattern overlay */
+.registerLeft::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.brandSection {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-top: 40px;
+}
+
+.brandLogoContainer {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+  /* Floating animation */
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.brandTitle {
+  font-size: 2.5rem; /* ~40px */
+  margin-bottom: 12px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #fff 0%, #cbd5e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brandSubtitle {
+  font-size: 1.1rem;
+  color: #a0aec0;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Steps Visualization */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 40px;
+  position: relative;
+  padding-left: 10px;
+}
+
+/* Vertical Line connecting steps */
+.steps::after {
+  content: '';
+  position: absolute;
+  left: 34px; /* Align with circle center */
+  top: 25px;
+  bottom: 25px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 1;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.activeStep {
+  opacity: 1;
+  transform: translateX(10px);
+}
+
+.stepNumber {
+  width: 50px;
+  height: 50px;
+  background: rgba(23, 25, 35, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  color: white;
+}
+
+.activeStep .stepNumber {
+  background: #0ea284;
+  border-color: #0ea284;
+  box-shadow: 0 0 20px rgba(14, 162, 132, 0.4);
+}
+
+.stepContent h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+}
+
+.stepContent p {
+  font-size: 0.9rem;
+  color: #cbd5e0;
+}
+
+/* --- RIGHT SIDE: Form Area --- */
+.registerRight {
+  padding: 40px;
+  background-color: #f8fafc;
+  display: flex;
+  align-items: center; /* Center form vertically */
+  justify-content: center;
+  overflow-y: auto; /* Allow scrolling within the right panel if needed */
+  position: relative;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 700px; /* Wider form container for better layout */
+  padding: 20px;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.formHeader {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.formHeader h2 {
+  font-size: 2.2rem;
+  color: #1a202c;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.formHeader p {
+  color: #718096;
+  font-size: 1.1rem;
+}
+
+/* Error Alert */
+.errorAlert {
+  background: #fff5f5;
+  color: #c53030;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-left: 5px solid #fc8181;
+  box-shadow: 0 4px 12px rgba(252, 129, 129, 0.15);
+}
+
+/* Form Layout */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Grid for inputs: automatically creates 2 columns */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: 4px;
+}
+
+/* Input Styling */
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 20px;
+  color: #a0aec0;
+  font-size: 20px;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.input {
+  width: 100%;
+  height: 56px; /* Taller inputs for modern look */
+  padding: 0 20px 0 54px; /* Space for icon */
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 1rem;
+  color: #2d3748;
+  background: #fff;
+  transition: all 0.25s ease;
+  outline: none;
+  font-weight: 500;
+}
+
+.input::placeholder {
+  color: #cbd5e0;
+  font-weight: 400;
+}
+
+.input:focus {
+  border-color: #0ea284;
+  background: #fff;
+  box-shadow: 0 0 0 5px rgba(14, 162, 132, 0.1);
+  transform: translateY(-2px);
+}
+
+.inputGroup:focus-within .inputIcon {
+  color: #0ea284;
+}
+
+.input:hover:not(:focus) {
+  border-color: #cbd5e0;
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.eyeBtn:hover {
+  color: #4a5568;
+}
+
+/* Submit Button */
+.submitBtn {
+  width: 100%;
+  height: 60px;
+  margin-top: 16px;
+  background: linear-gradient(135deg, #0ea284 0%, #0d9488 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 10px 20px rgba(14, 162, 132, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(14, 162, 132, 0.35);
+  background: linear-gradient(135deg, #10b981 0%, #0ea284 100%);
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background: #cbd5e0;
+  box-shadow: none;
+}
+
+/* Footer Links */
+.formFooter {
+  margin-top: 32px;
+  text-align: center;
+  color: #718096;
+}
+
+.formFooter p {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.loginLink {
+  color: #0ea284;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: color 0.2s;
+  position: relative;
+  display: inline-block;
+}
+
+.loginLink::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #0ea284;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.loginLink:hover::after {
+  transform: scaleX(1);
+}
+
+/* --- Success State --- */
+.successBox {
+  background: white;
+  padding: 80px 60px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.successIcon {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  margin: 0 auto 30px;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+}
+
+.successBox h2 {
+  font-size: 2rem;
+  color: #1a202c;
+  margin-bottom: 16px;
+}
+
+.successBox p {
+  color: #4a5568;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Responsive Design --- */
+
+/* Tablet / Smaller Laptops (max-width: 1200px) */
+@media (max-width: 1200px) {
+  .registerBox {
+    grid-template-columns: 350px 1fr; /* Shrink sidebar slightly */
+  }
+}
+
+/* Tablet Portrait (max-width: 992px) */
+@media (max-width: 992px) {
+  .registerBox {
+    grid-template-columns: 1fr; /* Stack layout */
+    min-height: auto;
+    max-width: 700px;
+    margin: 20px 0;
+  }
+  
+  .registerLeft {
+    padding: 50px 40px;
+    flex-direction: row; /* Branding left, Steps right */
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .brandSection {
+    margin-top: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brandLogoContainer {
+    margin-bottom: 15px;
+  }
+
+  .steps {
+    display: none; /* Hide steps on tablet to save vertical space */
+  }
+  
+  .registerRight {
+    padding: 50px 40px;
+    /* On tablet/mobile, we don't want internal scroll, let the page scroll */
+    overflow-y: visible; 
+  }
+}
+
+/* Mobile (max-width: 640px) */
+@media (max-width: 640px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .registerBox {
+    border-radius: 20px;
+  }
+
+  .registerLeft {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  
+  .brandSection {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .registerRight {
+    padding: 40px 20px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr; /* Stack inputs in one column */
+    gap: 16px;
+  }
+  
+  .formHeader h2 {
+    font-size: 1.8rem;
+  }
+  
+  .input {
+    height: 50px;
+  }
+  
+  .submitBtn {
+    height: 56px;
+  }
+}
